@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 9 by Jorge Ibarra</title>
+    <style>
+        /* Reset general */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1 {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 40px 0;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2.5em;
+            border-bottom: 3px solid #16a085;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-container {
+            margin-top: 60px;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .form-container h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        input[type="text"], input[type="password"], button {
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 16px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            cursor: pointer;
+            background-color: #16a085;
+            color: white;
+            border: none;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1abc9c;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Menú y contenido */
+        #menu-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        #menu-container button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            font-size: 18px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #menu-container button:hover {
+            background-color: #2980b9;
+        }
+
+        .calculator-container input {
+            padding: 15px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 18px;
+            width: 60px;
+        }
+
+        .calculator-container button {
+            background-color: #3498db;
+            color: white;
+            font-size: 18px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 60px;
+        }
+
+        .calculator-container button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Estilo para las imágenes */
+        #media-container img {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        #media-container video {
+            margin-top: 20px;
+            border-radius: 8px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Actividad 9 by Jorge Ibarra</h1>
+
+    <!-- Formulario de login -->
+    <div id="login-container" class="form-container">
+        <h2>Iniciar sesión</h2>
+        <input type="text" id="username" placeholder="Usuario" required><br>
+        <input type="password" id="password" placeholder="Contraseña" required><br>
+        <button onclick="login()">Iniciar sesión</button>
+    </div>
+
+    <!-- Menú que aparece después del login -->
+    <div id="menu-container" class="hidden">
+        <h2>Menú Principal</h2>
+        <button onclick="mostrarCalculadora()">Mostrar Calculadora</button><br><br>
+        <button onclick="mostrarImagenYVideo()">Mostrar Imagen y Video</button><br><br>
+
+        <div id="calculadora-container" class="hidden calculator-container">
+            <h3>Calculadora</h3>
+            <input type="text" id="display" disabled><br>
+            <button onclick="agregarValor(7)">7</button>
+            <button onclick="agregarValor(8)">8</button>
+            <button onclick="agregarValor(9)">9</button>
+            <button onclick="operar('+')">+</button><br>
+            <button onclick="agregarValor(4)">4</button>
+            <button onclick="agregarValor(5)">5</button>
+            <button onclick="agregarValor(6)">6</button>
+            <button onclick="operar('-')">-</button><br>
+            <button onclick="agregarValor(1)">1</button>
+            <button onclick="agregarValor(2)">2</button>
+            <button onclick="agregarValor(3)">3</button>
+            <button onclick="operar('*')">*</button><br>
+            <button onclick="agregarValor(0)">0</button>
+            <button onclick="limpiar()">AC</button>
+            <button onclick="operar('/')">/</button>
+            <button onclick="calcular()">=</button><br><br>
+        </div>
+
+        <div id="media-container" class="hidden">
+            <h3>Imagenes y Video</h3>
+            <!-- Imagen de oso pardo (duplicada) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2010-kodiak-bear-1.jpg/800px-2010-kodiak-bear-1.jpg" alt="Oso Pardo 5"><br>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2010-kodiak-bear-1.jpg/800px-2010-kodiak-bear-1.jpg" alt="Oso Pardo 5 - Duplicada"><br>
+
+            <!-- Video -->
+            <video width="320" height="240" controls>
+                <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                Tu navegador no soporta el video.
+            </video>
+        </div>
+    </div>
+
+    <!-- Archivo JS -->
+    <script>
+        var resultado = "";
+
+        // Función para el login
+        function login() {
+            var usuario = document.getElementById('username').value;
+            var contraseña = document.getElementById('password').value;
+
+            if (usuario === 'alumno' && contraseña === '2025') {
+                alert("Acceso concedido");
+                // Ocultar el login y mostrar el menú
+                document.getElementById('login-container').classList.add('hidden');
+                document.getElementById('menu-container').classList.remove('hidden');
+            } else {
+                alert("Credenciales incorrectas");
+            }
+        }
+
+        // Función para mostrar la calculadora
+        function mostrarCalculadora() {
+            document.getElementById('calculadora-container').classList.remove('hidden');
+            document.getElementById('media-container').classList.add('hidden');
+        }
+
+        // Función para mostrar imagen y video
+        function mostrarImagenYVideo() {
+            document.getElementById('media-container').classList.remove('hidden');
+            document.getElementById('calculadora-container').classList.add('hidden');
+        }
+
+        // Agregar valor al display
+        function agregarValor(valor) {
+            resultado += valor;
+            document.getElementById('display').value = resultado;
+        }
+
+        // Operaciones matemáticas
+        function operar(operador) {
+            resultado += " " + operador + " ";
+            document.getElementById('display').value = resultado;
+        }
+
+        // Limpiar la pantalla
+        function limpiar() {
+            resultado = "";
+            document.getElementById('display').value = resultado;
+        }
+
+        // Calcular el resultado
+        function calcular() {
+            try {
+                resultado = eval(resultado);
+                document.getElementById('display').value = resultado;
+            } catch (e) {
+                document.getElementById('display').value = "Error";
+            }
+        }
+    </script>
+</body>
+</html>
